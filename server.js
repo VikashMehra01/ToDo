@@ -17,6 +17,13 @@ app.get("/style.css",function(req,res){
 app.get("/app.js",function(req,res){
     res.sendFile(path.join(__dirname,"public","app.js"))
 })
+app.get("/favicon.ico",function(req,res){
+    console.log("requested")
+    res.sendFile(path.join(__dirname,"public","favicon.ico"))
+})
+
+// app.use(express.static(path.join(__dirname, "public")));
+
 
 
 app.post("/addTask",function(req,res){
