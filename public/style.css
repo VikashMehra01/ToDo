@@ -1,0 +1,222 @@
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* =========================
+   PAGE
+========================= */
+body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0b1220, #020617);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e5e7eb;
+}
+
+/* =========================
+   APP CARD
+========================= */
+.todo-container {
+    width: 520px;
+    padding: 32px;
+    border-radius: 18px;
+    background: #020617;
+    border: 1px solid #1e293b;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* =========================
+   TITLE
+========================= */
+.todo-container h1 {
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #f8fafc;
+}
+
+/* =========================
+   INPUT
+========================= */
+.todo-input {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.todo-input input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #020617;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    outline: none;
+}
+
+.todo-input input::placeholder {
+    color: #64748b;
+}
+
+.todo-input input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.todo-input button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease, transform 120ms ease;
+}
+
+.todo-input button:hover {
+    background: #2563eb;
+}
+
+.todo-input button:active {
+    transform: scale(0.96);
+}
+
+/* =========================
+   LIST
+========================= */
+.todoList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* =========================
+   ITEM
+========================= */
+.todoList li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: linear-gradient(
+        180deg,
+        rgba(2, 6, 23, 0.9),
+        rgba(2, 6, 23, 0.7)
+    );
+    border: 1px solid #1e293b;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        opacity 160ms ease;
+    animation: popIn 160ms ease-out;
+}
+
+.todoList li:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   TEXT
+========================= */
+.todoList .task {
+    flex: 1;
+    font-size: 0.95rem;
+    color: #e5e7eb;
+    word-break: break-word;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.todoList button {
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform 120ms ease,
+        filter 120ms ease;
+}
+
+.todoList button:active {
+    transform: scale(0.96);
+}
+
+/* Complete */
+.todoList .complete {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #022c22;
+}
+
+.todoList .complete:hover {
+    filter: brightness(1.1);
+}
+
+/* Drop */
+.todoList .drop {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.todoList .drop:hover {
+    filter: brightness(1.1);
+}
+
+/* =========================
+   COMPLETED STATE
+========================= */
+.todoList li.completed {
+    opacity: 0.5;
+    transform: scale(0.985);
+}
+
+.todoList li.completed .task {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    color: #94a3b8;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+.todoList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.todoList::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

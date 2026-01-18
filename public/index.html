@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <template id="todoTemplate">
+        <li>
+            <span class="task"></span>
+            <button class="complete">Complete</button>
+            <button class="drop">Drop</button> 
+        </li>
+    </template>
+    <div class="todo-container">
+        <h1>Todo App</h1>
+
+        <div class="todo-input">
+            <input type="text" id ="addTask" placeholder="Hello there" />
+            <button id="addButton">Add</button>
+        </div>
+        
+        <ul class="todoList">
+
+        </ul>
+    </div>
+    <script src="./app.js" ></script>
+</body>
+</html>
